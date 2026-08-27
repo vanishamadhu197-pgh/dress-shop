@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In â€” Veloura</title>
+  <meta name="description" content="Sign in or create your Veloura account to save your favourite dresses and manage your orders."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#C2185B;--primary-dark:#880E4F;--secondary:#7B1FA2;
+      --bg:#F9F7F5;--surface:#fff;--border:#E8E4E0;
+      --text:#111;--muted:#6B7280;--error:#DC2626;--success:#16A34A;
+      --font:'Outfit',sans-serif;
+    }
+    body{font-family:var(--font);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--bg)}
+    @media(max-width:768px){body{grid-template-columns:1fr}}
+
+    /* LEFT PANEL */
+    .left-panel{
+      position:relative;overflow:hidden;
+      background:linear-gradient(135deg,#1a0a1e 0%,#3d0b44 40%,#880E4F 100%);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 48px;
+    }
+    @media(max-width:768px){.left-panel{display:none}}
+    .left-panel::before{
+      content:'';position:absolute;inset:0;
+      background:url('assets/homepage_model_bg.jpg') center/cover no-repeat;
+      opacity:0.18;
+    }
+    .left-blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.3;animation:float 8s ease-in-out infinite}
+    .blob1{width:300px;height:300px;background:#C2185B;top:-80px;left:-80px;animation-delay:0s}
+    .blob2{width:250px;height:250px;background:#7B1FA2;bottom:80px;right:-60px;animation-delay:3s}
+    .blob3{width:200px;height:200px;background:#E91E8C;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:6s}
+    @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.05)}}
+    .left-content{position:relative;z-index:1;text-align:center;color:white}
+    .left-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:48px}
+    .left-logo svg{width:44px;height:44px}
+    .left-logo-text{font-weight:800;font-size:1.5rem;letter-spacing:-0.02em}
+    .left-heading{font-size:2.5rem;font-weight:800;line-height:1.2;margin-bottom:16px;letter-spacing:-0.02em}
+    .left-heading span{background:linear-gradient(135deg,#F8BBD9,#E91E8C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .left-sub{font-size:1rem;color:rgba(255,255,255,0.7);line-height:1.6;max-width:320px;margin:0 auto 48px}
+    .left-features{display:flex;flex-direction:column;gap:14px;text-align:left}
+    .feature-item{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.85);font-size:0.9rem}
+    .feature-icon{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+
+    /* RIGHT PANEL */
+    .right-panel{display:flex;align-items:center;justify-content:center;padding:40px 32px;overflow-y:auto}
+    .auth-card{width:100%;max-width:440px}
+    .auth-mobile-logo{display:none;align-items:center;gap:10px;margin-bottom:32px}
+    @media(max-width:768px){.auth-mobile-logo{display:flex}}
+    .auth-mobile-logo svg{width:36px;height:36px}
+    .auth-mobile-logo span{font-weight:800;font-size:1.3rem;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+    /* Tabs */
+    .auth-tabs{display:flex;background:#F3F0EE;border-radius:12px;padding:4px;margin-bottom:32px;gap:4px}
+    .auth-tab{flex:1;border:none;background:transparent;font-family:var(--font);font-size:0.9rem;font-weight:600;padding:10px;border-radius:9px;cursor:pointer;transition:all .2s;color:var(--muted)}
+    .auth-tab.active{background:white;color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,0.1)}
+
+    /* Form */
+    .auth-form{display:none;flex-direction:column;gap:18px}
+    .auth-form.active{display:flex}
+    .form-title{font-size:1.6rem;font-weight:800;color:var(--text);margin-bottom:4px}
+    .form-sub{font-size:0.875rem;color:var(--muted);margin-bottom:8px}
+
+    .form-group{display:flex;flex-direction:column;gap:6px;position:relative}
+    .form-label{font-size:0.82rem;font-weight:600;color:var(--text)}
+    .form-input{
+      border:2px solid var(--border);border-radius:12px;
+      padding:12px 16px;font-family:var(--font);font-size:0.95rem;color:var(--text);
+      background:white;outline:none;transition:all .2s;
+    }
+    .form-input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(194,24,91,0.08)}
+    .form-input.error{border-color:var(--error)}
+    .form-input.success{border-color:var(--success)}
+    .field-error{font-size:0.75rem;color:var(--error);margin-top:2px;display:none}
+    .field-error.show{display:block}
+
+    .password-wrap{position:relative}
+    .password-wrap .form-input{padding-right:44px;width:100%}
+    .toggle-pw{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:none;background:none;cursor:pointer;color:var(--muted);font-size:1.1rem;line-height:1}
+
+    .forgot-link{font-size:0.82rem;color:var(--primary);text-decoration:none;text-align:right;font-weight:600}
+    .forgot-link:hover{text-decoration:underline}
+
+    .submit-btn{
+      width:100%;border:none;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;font-family:var(--font);font-size:1rem;font-weight:700;
+      padding:14px;border-radius:12px;cursor:pointer;
+      transition:all .2s;box-shadow:0 4px 16px rgba(194,24,91,0.3);
+      position:relative;overflow:hidden;
+    }
+    .submit-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(194,24,91,0.4)}
+    .submit-btn:active{transform:scale(0.98)}
+    .submit-btn.loading::after{
+      content:'';position:absolute;inset:0;background:rgba(255,255,255,0.15);
+      animation:shimmer 1s ease infinite;
+    }
+    @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+    .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:0.8rem}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+    .social-btn{
+      width:100%;border:2px solid var(--border);background:white;
+      font-family:var(--font);font-size:0.9rem;font-weight:600;color:var(--text);
+      padding:12px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+      transition:all .2s;
+    }
+    .social-btn:hover{border-color:var(--primary);background:#FFF5F8;transform:translateY(-1px)}
+    .social-icon{width:20px;height:20px}
+
+    .name-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    .terms{font-size:0.78rem;color:var(--muted);text-align:center;line-height:1.5}
+    .terms a{color:var(--primary);text-decoration:none;font-weight:600}
+
+    /* Success state */
+    .success-state{display:none;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:32px 0}
+    .success-state.show{display:flex}
+    .success-circle{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:2rem;animation:popIn .4s cubic-bezier(.175,.885,.32,1.275)}
+    @keyframes popIn{0%{transform:scale(0)}100%{transform:scale(1)}}
+    .success-title{font-size:1.4rem;font-weight:800;color:var(--text)}
+    .success-sub{font-size:0.9rem;color:var(--muted)}
+    .back-home{display:inline-block;margin-top:8px;background:var(--primary);color:white;font-family:var(--font);font-weight:700;font-size:0.9rem;padding:12px 28px;border-radius:12px;text-decoration:none;transition:all .2s}
+    .back-home:hover{background:var(--primary-dark);transform:translateY(-1px)}
+  </style>
+</head>
+<body>
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div class="left-blobs">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+    </div>
+    <div class="left-content">
+      <a href="index.html" class="left-logo" style="text-decoration:none;color:inherit;cursor:pointer;">
+        <div class="logo-icon-wrap">
+          <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+            <path d="M12 12l8 18 8-18h-4.5l-3.5 9-3.5-9H12z" fill="white"/>
+          </svg>
+        </div>
+        <span class="left-logo-text">Veloura</span>
+      </a>
+      <h1 class="left-heading">Your fashion<br/><span>inspiration board</span></h1>
+      <p class="left-sub">Discover stunning kurtis, gowns, and dresses. Save your favourites and shop with ease.</p>
+      <div class="left-features">
+        <div class="feature-item"><div class="feature-icon">👗</div> 500+ curated dress styles</div>
+        <div class="feature-item"><div class="feature-icon">❤️</div> Save to personal wishlist</div>
+        <div class="feature-item"><div class="feature-icon">🛒</div> Seamless cart & checkout</div>
+        <div class="feature-item"><div class="feature-icon">ðŸ””</div> New arrivals & sale alerts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <div class="auth-card">
+      <!-- Mobile Logo -->
+      <div class="auth-mobile-logo">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="20" fill="url(#mg)"/>
+          <path d="M12 12l8 18 8-18h-4.5l-3.5 9-3.5-9H12z" fill="white"/>
+          <defs><linearGradient id="mg" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#C2185B"/><stop offset="100%" stop-color="#7B1FA2"/></linearGradient></defs>
+        </svg>
+        <span>Veloura</span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form class="auth-form active" id="loginForm" novalidate>
+        <div>
+          <div class="form-title">Welcome back ðŸ‘‹</div>
+          <div class="form-sub">Sign in to your Veloura account</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com" autocomplete="email"/>
+          <span class="field-error" id="loginEmailErr">Please enter a valid email address.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" autocomplete="current-password"/>
+            <button type="button" class="toggle-pw" onclick="togglePw('loginPassword',this)">ðŸ‘</button>
+          </div>
+          <span class="field-error" id="loginPwErr">Password must be at least 6 characters.</span>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:-8px">
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <button type="submit" class="submit-btn" id="loginBtn">Sign In</button>
+        <div class="divider">or continue with</div>
+        <button type="button" class="social-btn" onclick="socialLogin()">
+          <img class="social-icon" src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"/>
+          Continue with Google
+        </button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form class="auth-form" id="registerForm" novalidate>
+        <div>
+          <div class="form-title">Join Veloura âœ¨</div>
+          <div class="form-sub">Create your free account today</div>
+        </div>
+        <div class="name-row">
+          <div class="form-group">
+            <label class="form-label" for="regFirst">First name</label>
+            <input type="text" id="regFirst" class="form-input" placeholder="Priya"/>
+            <span class="field-error" id="regFirstErr">Required.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regLast">Last name</label>
+            <input type="text" id="regLast" class="form-input" placeholder="Sharma"/>
+            <span class="field-error" id="regLastErr">Required.</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email address</label>
+          <input type="email" id="regEmail" class="form-input" placeholder="you@example.com"/>
+          <span class="field-error" id="regEmailErr">Please enter a valid email.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" class="form-input" placeholder="At least 8 characters" autocomplete="new-password"/>
+            <button type="button" class="toggle-pw" onclick="togglePw('regPassword',this)">ðŸ‘</button>
+          </div>
+          <span class="field-error" id="regPwErr">Password must be at least 8 characters.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regConfirm">Confirm password</label>
+          <div class="password-wrap">
+            <input type="password" id="regConfirm" class="form-input" placeholder="Repeat your password"/>
+            <button type="button" class="toggle-pw" onclick="togglePw('regConfirm',this)">ðŸ‘</button>
+          </div>
+          <span class="field-error" id="regConfirmErr">Passwords do not match.</span>
+        </div>
+        <button type="submit" class="submit-btn" id="registerBtn">Create Account</button>
+        <p class="terms">By creating an account you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+      </form>
+
+      <!-- SUCCESS STATE -->
+      <div class="success-state" id="successState">
+        <div class="success-circle">âœ“</div>
+        <div class="success-title">You're in! ðŸŽ‰</div>
+        <p class="success-sub">Welcome to Veloura. Redirecting you to your personal style board...</p>
+        <a href="index.html" class="back-home">Browse Dresses →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+      document.getElementById('registerForm').classList.toggle('active', tab === 'register');
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('successState').classList.remove('show');
+    }
+
+    function togglePw(id, btn) {
+      const inp = document.getElementById(id);
+      const isText = inp.type === 'text';
+      inp.type = isText ? 'password' : 'text';
+      btn.textContent = isText ? 'ðŸ‘' : 'ðŸ™ˆ';
+    }
+
+    function showErr(inputId, errId, show) {
+      const inp = document.getElementById(inputId);
+      const err = document.getElementById(errId);
+      if (inp) inp.classList.toggle('error', show);
+      if (err) err.classList.toggle('show', show);
+    }
+
+    function setLoading(btnId, loading) {
+      const btn = document.getElementById(btnId);
+      btn.classList.toggle('loading', loading);
+      btn.disabled = loading;
+      if (!loading) btn.textContent = btn.id === 'loginBtn' ? 'Sign In' : 'Create Account';
+      else btn.textContent = 'Please wait...';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const pw = document.getElementById('loginPassword').value;
+      let valid = true;
+      if (!email || !/\S+@\S+\.\S+/.test(email)) { showErr('loginEmail','loginEmailErr',true); valid=false; } else showErr('loginEmail','loginEmailErr',false);
+      if (pw.length < 6) { showErr('loginPassword','loginPwErr',true); valid=false; } else showErr('loginPassword','loginPwErr',false);
+      if (!valid) return;
+      setLoading('loginBtn', true);
+      setTimeout(() => {
+        setLoading('loginBtn', false);
+        document.getElementById('loginForm').classList.remove('active');
+        document.getElementById('successState').classList.add('show');
+        setTimeout(() => window.location.href = 'index.html', 3000);
+      }, 1800);
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const first = document.getElementById('regFirst').value.trim();
+      const last = document.getElementById('regLast').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pw = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
+      let valid = true;
+      if (!first) { showErr('regFirst','regFirstErr',true); valid=false; } else showErr('regFirst','regFirstErr',false);
+      if (!last)  { showErr('regLast','regLastErr',true);  valid=false; } else showErr('regLast','regLastErr',false);
+      if (!email || !/\S+@\S+\.\S+/.test(email)) { showErr('regEmail','regEmailErr',true); valid=false; } else showErr('regEmail','regEmailErr',false);
+      if (pw.length < 8) { showErr('regPassword','regPwErr',true); valid=false; } else showErr('regPassword','regPwErr',false);
+      if (pw !== confirm) { showErr('regConfirm','regConfirmErr',true); valid=false; } else showErr('regConfirm','regConfirmErr',false);
+      if (!valid) return;
+      setLoading('registerBtn', true);
+      setTimeout(() => {
+        setLoading('registerBtn', false);
+        document.getElementById('registerForm').classList.remove('active');
+        document.getElementById('successState').classList.add('show');
+        setTimeout(() => window.location.href = 'index.html', 3000);
+      }, 1800);
+    });
+
+    function socialLogin() {
+      document.querySelector('.auth-tabs').style.display = 'none';
+      document.getElementById('loginForm').classList.remove('active');
+      document.getElementById('successState').classList.add('show');
+      setTimeout(() => window.location.href = 'index.html', 2500);
+    }
+  </script>
+</body>
+</html>
+
+
