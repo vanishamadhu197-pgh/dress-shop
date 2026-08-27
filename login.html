@@ -131,6 +131,7 @@
   </style>
 </head>
 <body>
+<div style="background-color: #ff4444; color: white; text-align: center; padding: 10px; font-weight: bold; position: sticky; top: 0; z-index: 9999;">THIS IS A STUDENT DEMO PROJECT. DO NOT ENTER REAL PASSWORDS OR CREDIT CARD INFO.</div>
   <!-- LEFT -->
   <div class="left-panel">
     <div class="left-blobs">
@@ -191,7 +192,7 @@
         <div class="form-group">
           <label class="form-label" for="loginPassword">Password</label>
           <div class="password-wrap">
-            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" autocomplete="current-password"/>
+            <input type="text" id="loginPassword" class="form-input" placeholder="Enter your password" autocomplete="current-password"/>
             <button type="button" class="toggle-pw" onclick="togglePw('loginPassword',this)">ðŸ‘</button>
           </div>
           <span class="field-error" id="loginPwErr">Password must be at least 6 characters.</span>
@@ -233,7 +234,7 @@
         <div class="form-group">
           <label class="form-label" for="regPassword">Password</label>
           <div class="password-wrap">
-            <input type="password" id="regPassword" class="form-input" placeholder="At least 8 characters" autocomplete="new-password"/>
+            <input type="text" id="regPassword" class="form-input" placeholder="At least 8 characters" autocomplete="new-password"/>
             <button type="button" class="toggle-pw" onclick="togglePw('regPassword',this)">ðŸ‘</button>
           </div>
           <span class="field-error" id="regPwErr">Password must be at least 8 characters.</span>
@@ -241,7 +242,7 @@
         <div class="form-group">
           <label class="form-label" for="regConfirm">Confirm password</label>
           <div class="password-wrap">
-            <input type="password" id="regConfirm" class="form-input" placeholder="Repeat your password"/>
+            <input type="text" id="regConfirm" class="form-input" placeholder="Repeat your password"/>
             <button type="button" class="toggle-pw" onclick="togglePw('regConfirm',this)">ðŸ‘</button>
           </div>
           <span class="field-error" id="regConfirmErr">Passwords do not match.</span>
