@@ -640,7 +640,7 @@ function createCard(dress, index) {
         alt="${dress.title}"
         loading="lazy"
         style="height:${dress.height}px;"
-        onerror="this.src='assets/kurti1.jpg'"
+        onerror="this.src='assets/kurti' + (( ${dress.id} % 6 ) + 1) + '.jpg'"
       />
       ${discountPct > 0 ? `<span class="discount-badge">${discountPct}% OFF</span>` : ''}
       ${!dress.inStock ? `<span class="out-of-stock-badge">Out of Stock</span>` : ''}
