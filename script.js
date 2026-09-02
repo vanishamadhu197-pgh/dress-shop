@@ -734,15 +734,319 @@ function initDarkMode() {
 }
 
 // ============================================================
+// NOTIFICATION CENTER
+// ============================================================
+const DEFAULT_NOTIFICATIONS = [
+  {
+    id: 'notif-1',
+    type: 'offers',
+    title: 'Festive Summer Collection Drop ✨',
+    body: 'Discover 10 newly curated Anarkali & Straight Kurtis from Priya Collections.',
+    time: '15m ago',
+    unread: true,
+    icon: '👗',
+    action: { type: 'category', value: 'casual', label: 'Explore Drop' }
+  },
+  {
+    id: 'notif-2',
+    type: 'offers',
+    title: 'Flash Sale: 20% OFF 🏷️',
+    body: 'Use promo code DRESS20 at checkout to save ₹200 on all orders above ₹1,000.',
+    time: '2h ago',
+    unread: true,
+    icon: '🎁',
+    action: { type: 'coupon', value: 'DRESS20', label: 'Copy Code' }
+  },
+  {
+    id: 'notif-3',
+    type: 'orders',
+    title: 'Express Delivery Available ⚡',
+    body: 'Need your dress fast? Choose Express Delivery at checkout for 2–3 day delivery.',
+    time: '1d ago',
+    unread: true,
+    icon: '🚚',
+    action: { type: 'cart', label: 'View Cart' }
+  },
+  {
+    id: 'notif-4',
+    type: 'offers',
+    title: 'Bridal Gowns Trending 👰',
+    body: 'The Ivory Dream Bridal Gown reached 9.8k saves this week. See the details!',
+    time: '2d ago',
+    unread: false,
+    icon: '💖',
+    action: { type: 'modal', value: '77777777-7777-7777-7777-777777777707', label: 'View Gown' }
+  }
+];
+
+let notifications = JSON.parse(localStorage.getItem('dp_notifications')) || DEFAULT_NOTIFICATIONS;
+let currentNotifTab = 'all';
+
+function saveNotifications() {
+  localStorage.setItem('dp_notifications', JSON.stringify(notifications));
+  updateNotifBadge();
+}
+
+function updateNotifBadge() {
+  const unreadCount = notifications.filter(n => n.unread).length;
+  const badge = document.getElementById('notifBadge');
+  const countLabel = document.getElementById('notifUnreadCount');
+  
+  if (badge) {
+    badge.textContent = unreadCount;
+    badge.setAttribute('data-count', unreadCount);
+    badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+  }
+  if (countLabel) {
+    countLabel.textContent = `${unreadCount} new`;
+  }
+}
+
+function renderNotifications() {
+  const list = document.getElementById('notifList');
+  if (!list) return;
+
+  const filtered = notifications.filter(n => {
+    if (currentNotifTab === 'all') return true;
+    if (currentNotifTab === 'offers') return n.type === 'offers';
+    if (currentNotifTab === 'orders') return n.type === 'orders';
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="notif-empty">
+        <div class="notif-empty-icon">🔔</div>
+        <div class="notif-empty-title">You're all caught up!</div>
+        <div class="notif-empty-desc">Check back later for new arrivals, exclusive discounts, and order updates.</div>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = filtered.map(item => `
+    <div class="notif-item ${item.unread ? 'unread' : ''}" data-id="${item.id}">
+      <div class="notif-item-icon">${item.icon || '🔔'}</div>
+      <div class="notif-item-content">
+        <div class="notif-item-header">
+          <span class="notif-item-title">${item.title}</span>
+          <span class="notif-item-time">${item.time}</span>
+        </div>
+        <div class="notif-item-body">${item.body}</div>
+        <div class="notif-item-actions">
+          ${item.action ? `<button class="notif-action-btn" data-id="${item.id}">${item.action.label}</button>` : ''}
+          <button class="notif-dismiss-btn" data-dismiss="${item.id}" title="Dismiss">✕</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Attach item click handlers
+  list.querySelectorAll('.notif-item').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.notif-action-btn') || e.target.closest('.notif-dismiss-btn')) return;
+      const id = el.dataset.id;
+      markNotifAsRead(id);
+    });
+  });
+
+  // Attach action button handlers
+  list.querySelectorAll('.notif-action-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      const notif = notifications.find(n => n.id === id);
+      if (!notif) return;
+      markNotifAsRead(id);
+      closeNotifDropdown();
+      
+      if (notif.action?.type === 'coupon') {
+        if (navigator.clipboard) navigator.clipboard.writeText(notif.action.value);
+        showToast(`Promo code "${notif.action.value}" copied! 🏷️`, 'success');
+      } else if (notif.action?.type === 'category') {
+        const catBtn = document.querySelector(`.chip[data-cat="${notif.action.value}"]`);
+        if (catBtn) catBtn.click();
+        const grid = document.getElementById('mainContent');
+        if (grid) window.scrollTo({ top: grid.offsetTop - 80, behavior: 'smooth' });
+      } else if (notif.action?.type === 'modal') {
+        const dress = DRESSES.find(d => String(d.id) === String(notif.action.value));
+        if (dress) openModal(dress);
+      } else if (notif.action?.type === 'cart') {
+        openCartDrawer();
+      }
+    });
+  });
+
+  // Attach dismiss handlers
+  list.querySelectorAll('.notif-dismiss-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.dismiss;
+      dismissNotification(id);
+    });
+  });
+}
+
+function markNotifAsRead(id) {
+  const notif = notifications.find(n => n.id === id);
+  if (notif && notif.unread) {
+    notif.unread = false;
+    saveNotifications();
+    renderNotifications();
+  }
+}
+
+function markAllNotifsAsRead() {
+  notifications.forEach(n => n.unread = false);
+  saveNotifications();
+  renderNotifications();
+  showToast('All notification logs marked as read');
+}
+
+function dismissNotification(id) {
+  notifications = notifications.filter(n => n.id !== id);
+  saveNotifications();
+  renderNotifications();
+}
+
+function clearAllNotifications() {
+  notifications = [];
+  saveNotifications();
+  renderNotifications();
+  showToast('All notification logs cleared');
+}
+
+function toggleNotifDropdown() {
+  const dropdown = document.getElementById('notifDropdown');
+  if (!dropdown) return;
+  const isOpen = dropdown.classList.contains('open');
+  if (isOpen) {
+    closeNotifDropdown();
+  } else {
+    dropdown.classList.add('open');
+    renderNotifications();
+  }
+}
+
+function closeNotifDropdown() {
+  const dropdown = document.getElementById('notifDropdown');
+  if (dropdown) dropdown.classList.remove('open');
+}
+
+function ensureNotificationElements() {
+  const notifBtn = document.getElementById('notifBtn');
+  if (!notifBtn) return;
+
+  let wrapper = document.getElementById('notifWrapper');
+  if (!wrapper && notifBtn.parentElement) {
+    wrapper = document.createElement('div');
+    wrapper.className = 'notif-wrapper';
+    wrapper.id = 'notifWrapper';
+    notifBtn.parentElement.insertBefore(wrapper, notifBtn);
+    wrapper.appendChild(notifBtn);
+  }
+
+  let badge = document.getElementById('notifBadge');
+  if (!badge) {
+    badge = document.createElement('span');
+    badge.className = 'notif-badge';
+    badge.id = 'notifBadge';
+    badge.textContent = '0';
+    notifBtn.appendChild(badge);
+  }
+
+  let dropdown = document.getElementById('notifDropdown');
+  if (!dropdown && wrapper) {
+    dropdown = document.createElement('div');
+    dropdown.className = 'notif-dropdown';
+    dropdown.id = 'notifDropdown';
+    dropdown.setAttribute('aria-label', 'Notification Center');
+    dropdown.innerHTML = `
+      <div class="notif-header">
+        <div class="notif-header-title">
+          <span>Notification Logs</span>
+          <span class="notif-header-count" id="notifUnreadCount">0 new</span>
+        </div>
+        <div class="notif-header-actions">
+          <button class="notif-mark-read-btn" id="notifMarkReadBtn">Mark all read</button>
+        </div>
+      </div>
+      <div class="notif-tabs">
+        <button class="notif-tab active" data-tab="all">All Logs</button>
+        <button class="notif-tab" data-tab="offers">Offers & Drops</button>
+        <button class="notif-tab" data-tab="orders">Orders</button>
+      </div>
+      <div class="notif-list" id="notifList"></div>
+      <div class="notif-footer">
+        <button class="notif-clear-all-btn" id="notifClearAllBtn">Clear all logs</button>
+      </div>
+    `;
+    wrapper.appendChild(dropdown);
+  }
+}
+
+function initNotificationCenter() {
+  ensureNotificationElements();
+
+  const notifBtn = document.getElementById('notifBtn');
+  const markReadBtn = document.getElementById('notifMarkReadBtn');
+  const clearAllBtn = document.getElementById('notifClearAllBtn');
+  const tabs = document.querySelectorAll('.notif-tab');
+
+  if (notifBtn) {
+    // Remove duplicate old listeners if any
+    notifBtn.onclick = (e) => {
+      e.stopPropagation();
+      toggleNotifDropdown();
+    };
+  }
+
+  if (markReadBtn) {
+    markReadBtn.onclick = (e) => {
+      e.stopPropagation();
+      markAllNotifsAsRead();
+    };
+  }
+
+  if (clearAllBtn) {
+    clearAllBtn.onclick = (e) => {
+      e.stopPropagation();
+      clearAllNotifications();
+    };
+  }
+
+  tabs.forEach(tab => {
+    tab.onclick = (e) => {
+      e.stopPropagation();
+      document.querySelectorAll('.notif-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentNotifTab = tab.dataset.tab;
+      renderNotifications();
+    };
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    const wrapper = document.getElementById('notifWrapper');
+    if (wrapper && !wrapper.contains(e.target)) {
+      closeNotifDropdown();
+    }
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeNotifDropdown();
+    }
+  });
+
+  updateNotifBadge();
+}
+
+// ============================================================
 // MISC NAV BUTTONS & AUTH
 // ============================================================
 function initNavButtons() {
-  const notifBtn = document.getElementById('notifBtn');
-  if (notifBtn) {
-    notifBtn.addEventListener('click', () => {
-      showToast('You have 3 new notifications 🔔');
-    });
-  }
   const logoBtn = document.getElementById('logoBtn');
   if (logoBtn) {
     logoBtn.addEventListener('click', e => {
@@ -832,6 +1136,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initNavPills();
     initModal();
     initNavButtons();
+    initNotificationCenter();
     initCartDrawer();
     initWishlistDrawer();
     initAuthUI();
