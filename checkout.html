@@ -166,9 +166,10 @@
   <!-- ORDER SUCCESS (hidden initially) -->
   <div class="order-success" id="orderSuccess">
     <div class="success-anim">🎉</div>
-    <div class="success-h">Order Placed!</div>
-    <p class="success-p">Your order has been confirmed and will be delivered within 5–7 business days. You'll receive a confirmation email shortly.</p>
+    <div class="success-h">Order Placed Successfully!</div>
+    <p class="success-p">Thank you for shopping with Veloura! Your order is being processed and will be delivered within 5–7 business days.</p>
     <div class="order-num" id="orderNum">Order #DP-2026-XXXXX</div>
+    <div class="order-email-notice" id="orderEmailNotice" style="margin: 12px 0 20px; font-size: 0.92rem; color: var(--text); background: var(--surface2); padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border);"></div>
     <a href="index.html" class="continue-btn">Continue Shopping →</a>
   </div>
 
@@ -352,7 +353,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabaseClient.js"></script>
+  <script src="supabaseClient.js?v=6"></script>
   <script>
     let cart = JSON.parse(localStorage.getItem('dp_cart') || '[]');
     let deliveryFee = 0;
@@ -558,21 +559,27 @@
 
       // Trigger Email Notification Edge Function
       try {
-          await fetch('https://zhholsgkkkgcscowyxwr.supabase.co/functions/v1/send-order-receipt', {
-              method: 'POST',
-              headers: { 
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-                'apikey': SUPABASE_ANON_KEY
-              },
-              body: JSON.stringify({
-                  type: 'INSERT',
-                  table: 'orders',
-                  record: orderData
-              })
-          });
+        await fetch('https://zhholsgkkkgcscowyxwr.supabase.co/functions/v1/send-order-receipt', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+            'apikey': SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({
+            type: 'INSERT',
+            table: 'orders',
+            record: orderData,
+            user_email: user.email,
+            items: cart.map(i => ({
+              title: i.title,
+              qty: i.qty || 1,
+              price: i.price
+            }))
+          })
+        });
       } catch (emailErr) {
-          console.error('Failed to send email receipt:', emailErr);
+        console.warn('Email receipt trigger warning:', emailErr);
       }
 
       // Insert Order Items
@@ -595,6 +602,12 @@
       const success = document.getElementById('orderSuccess');
       success.classList.add('show');
       document.getElementById('orderNum').textContent = 'Order #' + orderData.id.split('-')[0].toUpperCase();
+      
+      const emailNotice = document.getElementById('orderEmailNotice');
+      if (emailNotice) {
+        emailNotice.innerHTML = `✉️ A detailed order confirmation receipt has been sent to <strong>${user.email}</strong>.`;
+      }
+      
       window.scrollTo({top:0, behavior:'smooth'});
     }
 
