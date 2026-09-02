@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sign In â€” Veloura</title>
+  <title>Sign In — Veloura</title>
   <meta name="description" content="Sign in or create your Veloura account to save your favourite dresses and manage your orders."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -131,7 +131,7 @@
   </style>
 </head>
 <body>
-<div style="background-color: #ff4444; color: white; text-align: center; padding: 10px; font-weight: bold; position: sticky; top: 0; z-index: 9999;">THIS IS A STUDENT DEMO PROJECT. DO NOT ENTER REAL PASSWORDS OR CREDIT CARD INFO.</div>
+
   <!-- LEFT -->
   <div class="left-panel">
     <div class="left-blobs">
@@ -154,7 +154,7 @@
         <div class="feature-item"><div class="feature-icon">👗</div> 500+ curated dress styles</div>
         <div class="feature-item"><div class="feature-icon">❤️</div> Save to personal wishlist</div>
         <div class="feature-item"><div class="feature-icon">🛒</div> Seamless cart & checkout</div>
-        <div class="feature-item"><div class="feature-icon">ðŸ””</div> New arrivals & sale alerts</div>
+        <div class="feature-item"><div class="feature-icon">🔔</div> New arrivals & sale alerts</div>
       </div>
     </div>
   </div>
@@ -181,7 +181,7 @@
       <!-- LOGIN FORM -->
       <form class="auth-form active" id="loginForm" novalidate>
         <div>
-          <div class="form-title">Welcome back ðŸ‘‹</div>
+          <div class="form-title">Welcome back 👋</div>
           <div class="form-sub">Sign in to your Veloura account</div>
         </div>
         <div class="form-group">
@@ -190,10 +190,10 @@
           <span class="field-error" id="loginEmailErr">Please enter a valid email address.</span>
         </div>
         <div class="form-group">
-          <label class="form-label" for="loginPassword">Access Code</label>
+          <label class="form-label" for="loginPassword">Password</label>
           <div class="password-wrap">
-            <input type="text" id="loginPassword" class="form-input" placeholder="Enter your access code" />
-            <button type="button" class="toggle-pw" onclick="togglePw('loginPassword',this)">ðŸ‘</button>
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" class="toggle-pw" onclick="togglePw('loginPassword',this)" aria-label="Toggle password visibility">👁️</button>
           </div>
           <span class="field-error" id="loginPwErr">Password must be at least 6 characters.</span>
         </div>
@@ -211,7 +211,7 @@
       <!-- REGISTER FORM -->
       <form class="auth-form" id="registerForm" novalidate>
         <div>
-          <div class="form-title">Join Veloura âœ¨</div>
+          <div class="form-title">Join Veloura ✨</div>
           <div class="form-sub">Create your free account today</div>
         </div>
         <div class="name-row">
@@ -228,22 +228,22 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="regEmail">Email address</label>
-          <input type="email" id="regEmail" class="form-input" placeholder="you@example.com"/>
+          <input type="email" id="regEmail" class="form-input" placeholder="you@example.com" autocomplete="email"/>
           <span class="field-error" id="regEmailErr">Please enter a valid email.</span>
         </div>
         <div class="form-group">
-          <label class="form-label" for="regPassword">Access Code</label>
+          <label class="form-label" for="regPassword">Password</label>
           <div class="password-wrap">
-            <input type="text" id="regPassword" class="form-input" placeholder="At least 8 characters" />
-            <button type="button" class="toggle-pw" onclick="togglePw('regPassword',this)">ðŸ‘</button>
+            <input type="password" id="regPassword" class="form-input" placeholder="At least 8 characters" autocomplete="new-password" />
+            <button type="button" class="toggle-pw" onclick="togglePw('regPassword',this)" aria-label="Toggle password visibility">👁️</button>
           </div>
           <span class="field-error" id="regPwErr">Password must be at least 8 characters.</span>
         </div>
         <div class="form-group">
-          <label class="form-label" for="regConfirm">Confirm access code</label>
+          <label class="form-label" for="regConfirm">Confirm password</label>
           <div class="password-wrap">
-            <input type="text" id="regConfirm" class="form-input" placeholder="Repeat your code"/>
-            <button type="button" class="toggle-pw" onclick="togglePw('regConfirm',this)">ðŸ‘</button>
+            <input type="password" id="regConfirm" class="form-input" placeholder="Repeat your password" autocomplete="new-password"/>
+            <button type="button" class="toggle-pw" onclick="togglePw('regConfirm',this)" aria-label="Toggle password visibility">👁️</button>
           </div>
           <span class="field-error" id="regConfirmErr">Passwords do not match.</span>
         </div>
@@ -253,15 +253,20 @@
 
       <!-- SUCCESS STATE -->
       <div class="success-state" id="successState">
-        <div class="success-circle">âœ“</div>
-        <div class="success-title">You're in! ðŸŽ‰</div>
+        <div class="success-circle">✓</div>
+        <div class="success-title">You're in! 🎉</div>
         <p class="success-sub">Welcome to Veloura. Redirecting you to your personal style board...</p>
         <a href="index.html" class="back-home">Browse Dresses →</a>
       </div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
   <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const redirectTarget = urlParams.get('redirect') || 'index.html';
+
     function switchTab(tab) {
       document.getElementById('loginForm').classList.toggle('active', tab === 'login');
       document.getElementById('registerForm').classList.toggle('active', tab === 'register');
@@ -272,9 +277,9 @@
 
     function togglePw(id, btn) {
       const inp = document.getElementById(id);
-      const isText = inp.type === 'text';
-      inp.type = isText ? 'password' : 'text';
-      btn.textContent = isText ? 'ðŸ‘' : 'ðŸ™ˆ';
+      const isPassword = inp.type === 'password';
+      inp.type = isPassword ? 'text' : 'password';
+      btn.textContent = isPassword ? '🙈' : '👁️';
     }
 
     function showErr(inputId, errId, show) {
@@ -292,7 +297,7 @@
       else btn.textContent = 'Please wait...';
     }
 
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.trim();
       const pw = document.getElementById('loginPassword').value;
@@ -301,15 +306,24 @@
       if (pw.length < 6) { showErr('loginPassword','loginPwErr',true); valid=false; } else showErr('loginPassword','loginPwErr',false);
       if (!valid) return;
       setLoading('loginBtn', true);
-      setTimeout(() => {
-        setLoading('loginBtn', false);
+      
+      const { data, error } = await sbClient.auth.signInWithPassword({
+        email: email,
+        password: pw,
+      });
+
+      setLoading('loginBtn', false);
+      
+      if (error) {
+        alert("Login failed: " + error.message);
+      } else {
         document.getElementById('loginForm').classList.remove('active');
         document.getElementById('successState').classList.add('show');
-        setTimeout(() => window.location.href = 'index.html', 3000);
-      }, 1800);
+        setTimeout(() => window.location.href = redirectTarget, 1200);
+      }
     });
 
-    document.getElementById('registerForm').addEventListener('submit', function(e) {
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const first = document.getElementById('regFirst').value.trim();
       const last = document.getElementById('regLast').value.trim();
@@ -324,19 +338,42 @@
       if (pw !== confirm) { showErr('regConfirm','regConfirmErr',true); valid=false; } else showErr('regConfirm','regConfirmErr',false);
       if (!valid) return;
       setLoading('registerBtn', true);
-      setTimeout(() => {
-        setLoading('registerBtn', false);
+      
+      const { data, error } = await sbClient.auth.signUp({
+        email: email,
+        password: pw,
+        options: {
+          data: {
+            first_name: first,
+            last_name: last
+          }
+        }
+      });
+
+      setLoading('registerBtn', false);
+
+      if (error) {
+        alert("Registration failed: " + error.message);
+      } else if (data.user && !data.session) {
+        alert("Registration successful! A confirmation email has been sent to " + email + ". Please verify your email before signing in.");
+        switchTab('login');
+      } else {
         document.getElementById('registerForm').classList.remove('active');
         document.getElementById('successState').classList.add('show');
-        setTimeout(() => window.location.href = 'index.html', 3000);
-      }, 1800);
+        setTimeout(() => window.location.href = redirectTarget, 1200);
+      }
     });
 
-    function socialLogin() {
-      document.querySelector('.auth-tabs').style.display = 'none';
-      document.getElementById('loginForm').classList.remove('active');
-      document.getElementById('successState').classList.add('show');
-      setTimeout(() => window.location.href = 'index.html', 2500);
+    async function socialLogin() {
+      const { data, error } = await sbClient.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + '/' + redirectTarget
+        }
+      });
+      if (error) {
+        alert("Google Sign-In failed: " + error.message);
+      }
     }
   </script>
 </body>

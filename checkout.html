@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Checkout â€” Veloura</title>
+  <title>Checkout — Veloura</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
@@ -138,7 +138,7 @@
   </style>
 </head>
 <body>
-<div style="background-color: #ff4444; color: white; text-align: center; padding: 10px; font-weight: bold; position: sticky; top: 0; z-index: 9999;">THIS IS A STUDENT DEMO PROJECT. DO NOT ENTER REAL PASSWORDS OR CREDIT CARD INFO.</div>
+
 
   <!-- NAV -->
   <nav class="checkout-nav">
@@ -154,7 +154,7 @@
 
   <!-- STEPS -->
   <div class="steps">
-    <div class="step done" id="step1"><div class="step-num">âœ“</div><span class="step-label">Cart</span></div>
+    <div class="step done" id="step1"><div class="step-num">✓</div><span class="step-label">Cart</span></div>
     <div class="step-line done"></div>
     <div class="step active" id="step2"><div class="step-num">2</div><span class="step-label">Address</span></div>
     <div class="step-line" id="line2"></div>
@@ -165,9 +165,9 @@
 
   <!-- ORDER SUCCESS (hidden initially) -->
   <div class="order-success" id="orderSuccess">
-    <div class="success-anim">ðŸŽ‰</div>
+    <div class="success-anim">🎉</div>
     <div class="success-h">Order Placed!</div>
-    <p class="success-p">Your order has been confirmed and will be delivered within 5â€“7 business days. You'll receive a confirmation email shortly.</p>
+    <p class="success-p">Your order has been confirmed and will be delivered within 5–7 business days. You'll receive a confirmation email shortly.</p>
     <div class="order-num" id="orderNum">Order #DP-2026-XXXXX</div>
     <a href="index.html" class="continue-btn">Continue Shopping →</a>
   </div>
@@ -180,27 +180,27 @@
 
       <!-- ADDRESS SECTION -->
       <div class="section" id="addressSection">
-        <div class="section-title">ðŸ“ <span>Delivery Address</span></div>
+        <div class="section-title">📍 <span>Delivery Address</span></div>
         <div class="form-grid">
           <div class="form-group">
             <label class="form-label" for="firstName">First name *</label>
-            <input type="text" id="firstName" class="form-input" placeholder="Priya"/>
+            <input type="text" id="firstName" class="form-input" placeholder="Priya" required/>
           </div>
           <div class="form-group">
             <label class="form-label" for="lastName">Last name *</label>
-            <input type="text" id="lastName" class="form-input" placeholder="Sharma"/>
+            <input type="text" id="lastName" class="form-input" placeholder="Sharma" required/>
           </div>
           <div class="form-group">
             <label class="form-label" for="phone">Phone number *</label>
-            <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210"/>
+            <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210" required/>
           </div>
           <div class="form-group">
             <label class="form-label" for="pincode">PIN code *</label>
-            <input type="text" id="pincode" class="form-input" placeholder="110001" maxlength="6"/>
+            <input type="text" id="pincode" class="form-input" placeholder="110001" maxlength="6" required/>
           </div>
           <div class="form-group full">
             <label class="form-label" for="address1">Address line 1 *</label>
-            <input type="text" id="address1" class="form-input" placeholder="House/Flat no., Building name"/>
+            <input type="text" id="address1" class="form-input" placeholder="House/Flat no., Building name" required/>
           </div>
           <div class="form-group full">
             <label class="form-label" for="address2">Address line 2</label>
@@ -208,11 +208,11 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="city">City *</label>
-            <input type="text" id="city" class="form-input" placeholder="New Delhi"/>
+            <input type="text" id="city" class="form-input" placeholder="New Delhi" required/>
           </div>
           <div class="form-group">
             <label class="form-label" for="state">State *</label>
-            <select id="state" class="form-input form-select">
+            <select id="state" class="form-input form-select" required>
               <option value="">Select state</option>
               <option>Andhra Pradesh</option><option>Delhi</option><option>Gujarat</option>
               <option>Karnataka</option><option>Kerala</option><option>Maharashtra</option>
@@ -228,11 +228,11 @@
           <div class="radio-group">
             <label class="radio-option active" onclick="selectDelivery(this,'standard')">
               <input type="radio" name="delivery" value="standard" checked/>
-              <div><div class="radio-label">ðŸšš Standard Delivery â€” FREE</div><div class="radio-sub">5â€“7 business days</div></div>
+              <div><div class="radio-label">🚚 Standard Delivery — FREE</div><div class="radio-sub">5–7 business days</div></div>
             </label>
             <label class="radio-option" onclick="selectDelivery(this,'express')">
               <input type="radio" name="delivery" value="express"/>
-              <div><div class="radio-label">âš¡ Express Delivery â€” â‚¹99</div><div class="radio-sub">2â€“3 business days</div></div>
+              <div><div class="radio-label">⚡ Express Delivery — ₹99</div><div class="radio-sub">2–3 business days</div></div>
             </label>
           </div>
         </div>
@@ -241,18 +241,18 @@
 
       <!-- PAYMENT SECTION -->
       <div class="section" id="paymentSection" style="display:none">
-        <div class="section-title">ðŸ’³ <span>Payment Method</span></div>
+        <div class="section-title">💳 <span>Payment Method</span></div>
         <div class="payment-methods">
           <div class="pay-method active" onclick="selectPay(this,'card')">
-            <div class="pay-method-icon">ðŸ’³</div>
+            <div class="pay-method-icon">💳</div>
             <div class="pay-method-name">Card</div>
           </div>
           <div class="pay-method" onclick="selectPay(this,'upi')">
-            <div class="pay-method-icon">ðŸ“±</div>
+            <div class="pay-method-icon">📱</div>
             <div class="pay-method-name">UPI</div>
           </div>
           <div class="pay-method" onclick="selectPay(this,'cod')">
-            <div class="pay-method-icon">ðŸ’µ</div>
+            <div class="pay-method-icon">💵</div>
             <div class="pay-method-name">Cash on Delivery</div>
           </div>
         </div>
@@ -293,7 +293,7 @@
         </div>
         <!-- COD -->
         <div id="codForm" style="display:none;padding:16px;background:var(--surface2);border-radius:var(--radius);font-size:.88rem;color:var(--muted);line-height:1.6">
-          ðŸ’µ You'll pay in cash when your order arrives. A small COD fee of â‚¹29 may apply.
+          💵 You'll pay in cash when your order arrives. A small COD fee of ₹29 may apply.
         </div>
 
         <button class="place-order-btn" onclick="nextStep(4)">Review Order →</button>
@@ -301,13 +301,17 @@
 
       <!-- REVIEW SECTION -->
       <div class="section" id="reviewSection" style="display:none">
-        <div class="section-title">âœ… <span>Review & Place Order</span></div>
+        <div class="section-title">✅ <span>Review & Place Order</span></div>
         <div style="font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:20px">
           Please review your delivery address and payment details before placing the order.
         </div>
         <div style="background:var(--surface2);border-radius:var(--radius);padding:16px;font-size:.85rem;margin-bottom:16px">
-          <strong>ðŸ“ Delivering to:</strong><br/>
-          <span id="reviewAddress">â€”</span>
+          <strong>📍 Delivering to:</strong><br/>
+          <span id="reviewAddress">—</span>
+        </div>
+        <div style="background:var(--surface2);border-radius:var(--radius);padding:16px;font-size:.85rem;margin-bottom:16px">
+          <strong>💳 Payment Method:</strong><br/>
+          <span id="reviewPayment">—</span>
         </div>
         <div style="font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:16px">
           By placing your order you agree to Veloura's <a href="#" style="color:var(--primary)">Terms of Service</a> and <a href="#" style="color:var(--primary)">Return Policy</a>.
@@ -332,46 +336,64 @@
           <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
         </div>
 
-        <div class="summary-row"><span class="label">Subtotal</span><span class="value" id="subtotalVal">â‚¹0</span></div>
+        <div class="summary-row"><span class="label">Subtotal</span><span class="value" id="subtotalVal">₹0</span></div>
         <div class="summary-row discount-row" id="discountRow" style="display:none"><span class="label">Discount</span><span class="value" id="discountVal"></span></div>
         <div class="summary-row"><span class="label">Delivery</span><span class="value" id="deliveryVal">FREE</span></div>
         <div class="summary-divider"></div>
-        <div class="summary-row total"><span class="label">Total</span><span class="value" id="totalVal">â‚¹0</span></div>
+        <div class="summary-row total"><span class="label">Total</span><span class="value" id="totalVal">₹0</span></div>
 
         <div class="secure-badges">
-          <div class="secure-badge">ðŸ”’ Secure</div>
-          <div class="secure-badge">â†©ï¸ Easy Returns</div>
-          <div class="secure-badge">âœ… Authentic</div>
+          <div class="secure-badge">🔒 Secure</div>
+          <div class="secure-badge">↩️ Easy Returns</div>
+          <div class="secure-badge">✅ Authentic</div>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
   <script>
     let cart = JSON.parse(localStorage.getItem('dp_cart') || '[]');
     let deliveryFee = 0;
     let discount = 0;
-    let currentPayMethod = 'card';
+    let currentPayMethod = 'Card';
     let currentStep = 2;
+
+    async function checkAuthStatus() {
+      const user = await getCurrentUser();
+      if (!user) {
+        const formsCol = document.getElementById('formsCol');
+        if (formsCol && !document.getElementById('authNoticeBanner')) {
+          const banner = document.createElement('div');
+          banner.id = 'authNoticeBanner';
+          banner.style.cssText = 'background:#FFF8E1;border:1px solid #FFE082;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:0.88rem;color:#8D6E63;display:flex;align-items:center;justify-content:space-between;';
+          banner.innerHTML = `<span>⚠️ You are not signed in. <a href="login.html?redirect=checkout.html" style="color:var(--primary);font-weight:700;text-decoration:none;">Sign In</a> to save this order to your account.</span>`;
+          formsCol.insertBefore(banner, formsCol.firstChild);
+        }
+      }
+    }
 
     function renderSummary() {
       const el = document.getElementById('summaryItems');
       if (!cart.length) {
         el.innerHTML = '<div class="empty-cart"><div class="empty-cart-emoji">🛒</div>Your cart is empty.<br/><a href="index.html" style="color:var(--primary);font-weight:600">Browse dresses →</a></div>';
-        document.getElementById('subtotalVal').textContent = 'â‚¹0';
-        document.getElementById('totalVal').textContent = 'â‚¹0';
+        document.getElementById('subtotalVal').textContent = '₹0';
+        document.getElementById('totalVal').textContent = '₹0';
         return;
       }
-      el.innerHTML = cart.map((item,i) => `
+      el.innerHTML = cart.map((item,i) => {
+        const qty = item.qty || 1;
+        return `
         <div class="summary-item">
-          <img class="summary-item-img" src="${item.image}" alt="${item.title}" onerror="this.src='assets/kurti1.jpg'"/>
+          <img class="summary-item-img" src="${item.image}" alt="${item.title}" onerror="this.onerror=null; this.src='assets/kurti1.jpg'"/>
           <div class="summary-item-info">
             <div class="summary-item-title">${item.title}</div>
-            <div class="summary-item-price">${item.price}</div>
+            <div class="summary-item-price">${item.price} ${qty > 1 ? `<span style="font-size:0.75rem;color:var(--muted);font-weight:500;">× ${qty}</span>` : ''}</div>
           </div>
           <button class="remove-item" onclick="removeItem(${i})" title="Remove">✕</button>
         </div>
-      `).join('');
+      `;}).join('');
       updateTotals();
     }
 
@@ -382,18 +404,18 @@
     }
 
     function getItemPrice(item) {
-      return parseInt(item.price.replace(/[^\d]/g,'')) || 0;
+      return parseInt((item.price || '0').replace(/[^\d]/g,'')) || 0;
     }
 
     function updateTotals() {
-      const subtotal = cart.reduce((s,item) => s + getItemPrice(item), 0);
-      document.getElementById('subtotalVal').textContent = 'â‚¹' + subtotal.toLocaleString('en-IN');
-      document.getElementById('deliveryVal').textContent = deliveryFee === 0 ? 'FREE' : 'â‚¹' + deliveryFee;
+      const subtotal = cart.reduce((s,item) => s + getItemPrice(item) * (item.qty || 1), 0);
+      document.getElementById('subtotalVal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+      document.getElementById('deliveryVal').textContent = deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee;
       const total = subtotal + deliveryFee - discount;
-      document.getElementById('totalVal').textContent = 'â‚¹' + Math.max(0,total).toLocaleString('en-IN');
+      document.getElementById('totalVal').textContent = '₹' + Math.max(0,total).toLocaleString('en-IN');
       if (discount > 0) {
         document.getElementById('discountRow').style.display = 'flex';
-        document.getElementById('discountVal').textContent = 'âˆ’â‚¹' + discount;
+        document.getElementById('discountVal').textContent = '−₹' + discount;
       }
     }
 
@@ -404,10 +426,10 @@
         discount = codes[code];
         updateTotals();
         document.getElementById('couponInput').style.borderColor = 'var(--success)';
-        alert(`âœ… Coupon "${code}" applied! You saved â‚¹${discount}`);
+        alert(`✅ Coupon "${code}" applied! You saved ₹${discount}`);
       } else {
         document.getElementById('couponInput').style.borderColor = 'var(--error)';
-        alert('âŒ Invalid coupon code. Try: DRESS20, WELCOME10');
+        alert('❌ Invalid coupon code. Try: DRESS20, WELCOME10');
       }
     }
 
@@ -421,7 +443,7 @@
     function selectPay(el, method) {
       document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
       el.classList.add('active');
-      currentPayMethod = method;
+      currentPayMethod = method === 'card' ? 'Credit / Debit Card' : method === 'upi' ? 'UPI' : 'Cash on Delivery';
       document.getElementById('cardForm').style.display = method === 'card' ? 'block' : 'none';
       document.getElementById('upiForm').style.display = method === 'upi' ? 'block' : 'none';
       document.getElementById('codForm').style.display = method === 'cod' ? 'block' : 'none';
@@ -437,10 +459,42 @@
       input.value = v;
     }
 
+    function validateAddress() {
+      const requiredFields = [
+        { id: 'firstName', name: 'First name' },
+        { id: 'lastName', name: 'Last name' },
+        { id: 'phone', name: 'Phone number' },
+        { id: 'pincode', name: 'PIN code' },
+        { id: 'address1', name: 'Address line 1' },
+        { id: 'city', name: 'City' },
+        { id: 'state', name: 'State' }
+      ];
+
+      let isValid = true;
+      for (const field of requiredFields) {
+        const el = document.getElementById(field.id);
+        if (!el || !el.value.trim()) {
+          if (el) el.style.borderColor = 'var(--error)';
+          isValid = false;
+        } else {
+          if (el) el.style.borderColor = 'var(--border)';
+        }
+      }
+
+      if (!isValid) {
+        alert('Please fill in all required delivery address fields (*).');
+      }
+      return isValid;
+    }
+
     function nextStep(step) {
+      if (step === 3 && !validateAddress()) {
+        return;
+      }
+
       // Mark previous step done
       const prev = document.getElementById('step' + currentStep);
-      if (prev) { prev.classList.remove('active'); prev.classList.add('done'); prev.querySelector('.step-num').textContent = 'âœ“'; }
+      if (prev) { prev.classList.remove('active'); prev.classList.add('done'); prev.querySelector('.step-num').textContent = '✓'; }
       const prevLine = document.getElementById('line' + currentStep);
       if (prevLine) prevLine.classList.add('done');
 
@@ -455,41 +509,97 @@
 
       if (step === 4) {
         const addr = [
-          document.getElementById('firstName').value,
-          document.getElementById('lastName').value + ',',
-          document.getElementById('address1').value + ',',
-          document.getElementById('city').value + ',',
-          document.getElementById('state').value,
-          'â€”', document.getElementById('phone').value
+          document.getElementById('firstName').value.trim(),
+          document.getElementById('lastName').value.trim() + ',',
+          document.getElementById('address1').value.trim() + ',',
+          document.getElementById('city').value.trim() + ',',
+          document.getElementById('state').value.trim(),
+          '— PIN: ' + document.getElementById('pincode').value.trim(),
+          '— Phone: ' + document.getElementById('phone').value.trim()
         ].filter(Boolean).join(' ');
         document.getElementById('reviewAddress').textContent = addr || 'Not provided';
+        document.getElementById('reviewPayment').textContent = currentPayMethod;
       }
       window.scrollTo({top:0, behavior:'smooth'});
     }
 
-    function placeOrder() {
+    async function placeOrder() {
       if (!cart.length) { alert('Your cart is empty!'); return; }
       const btn = document.getElementById('placeOrderBtn');
-      btn.textContent = 'â³ Processing...';
+      btn.textContent = '⏳ Processing...';
       btn.classList.add('loading');
       btn.disabled = true;
-      setTimeout(() => {
-      localStorage.setItem("dp_cart", "[]");
-        // Clear cart
-        cart = [];
-        localStorage.setItem('dp_cart', '[]');
-        // Show success
-        document.getElementById('checkoutBody').style.display = 'none';
-        document.querySelector('.steps').style.display = 'none';
-        const success = document.getElementById('orderSuccess');
-        success.classList.add('show');
-        const orderNum = 'DP-2026-' + Math.random().toString(36).substring(2,7).toUpperCase();
-        document.getElementById('orderNum').textContent = 'Order #' + orderNum;
-        window.scrollTo({top:0, behavior:'smooth'});
-      }, 2200);
+
+      const { data: { user } } = await sbClient.auth.getUser();
+      if (!user) {
+        alert("Please log in to place an order.");
+        window.location.href = 'login.html?redirect=checkout.html';
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + (getItemPrice(item) * (item.qty || 1)), 0) + deliveryFee - discount;
+      const addr = document.getElementById('reviewAddress').textContent;
+
+      // Insert Order
+      const { data: orderData, error: orderErr } = await sbClient.from('orders').insert({
+        user_id: user.id,
+        total_amount: total,
+        delivery_address: addr,
+        payment_method: currentPayMethod
+      }).select().single();
+
+      if (orderErr) {
+        alert("Failed to place order: " + orderErr.message);
+        btn.textContent = '🛒 Place Order';
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        return;
+      }
+
+      // Trigger Email Notification Edge Function
+      try {
+          await fetch('https://zhholsgkkkgcscowyxwr.supabase.co/functions/v1/send-order-receipt', {
+              method: 'POST',
+              headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+                'apikey': SUPABASE_ANON_KEY
+              },
+              body: JSON.stringify({
+                  type: 'INSERT',
+                  table: 'orders',
+                  record: orderData
+              })
+          });
+      } catch (emailErr) {
+          console.error('Failed to send email receipt:', emailErr);
+      }
+
+      // Insert Order Items
+      const orderItems = cart.map(item => ({
+        order_id: orderData.id,
+        product_id: item.id,
+        quantity: item.qty || 1,
+        price_at_purchase: getItemPrice(item)
+      }));
+      await sbClient.from('order_items').insert(orderItems);
+
+      // Clear cart
+      await sbClient.from('cart_items').delete().eq('user_id', user.id);
+      cart = [];
+      localStorage.setItem('dp_cart', '[]');
+      
+      // Show success
+      document.getElementById('checkoutBody').style.display = 'none';
+      document.querySelector('.steps').style.display = 'none';
+      const success = document.getElementById('orderSuccess');
+      success.classList.add('show');
+      document.getElementById('orderNum').textContent = 'Order #' + orderData.id.split('-')[0].toUpperCase();
+      window.scrollTo({top:0, behavior:'smooth'});
     }
 
     // Init
+    checkAuthStatus();
     renderSummary();
   </script>
 </body>

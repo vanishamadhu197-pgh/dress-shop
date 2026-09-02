@@ -1,5 +1,5 @@
 /* ============================================================
-   Veloura Ã¢â‚¬â€ Pinterest-Style Dress Shop
+   Veloura — Pinterest-Style Dress Shop
    Main JavaScript
    ============================================================ */
 
@@ -19,491 +19,71 @@ let currentModal = null;
 // DRESS DATA
 // Local assets used first, then verified Unsplash images
 // ============================================================
-const DRESSES = [
-  {
-    id: 1,
-    title: "Anarkali Kurti — Floral Bloom",
-    price: "₹1,299",
-    originalPrice: "₹2,199",
-    category: "casual",
-    desc: "Elegant floral Anarkali kurti in soft cotton blend. Perfect for festive occasions, family gatherings, and everyday elegance.",
-    tags: ["Anarkali", "Floral", "Cotton", "Festive"],
-    image: "assets/kurti1.jpg",
-    designer: "Luxe Essentials",
-    designerHandle: "@priyacollections",
-    designerAvatar: "https://randomuser.me/api/portraits/women/5.jpg",
-    saves: 4821,
-    views: 29400,
-    height: 420,
-    inStock: true,
-    rating: 4.8,
-    reviews: 312,
-  },
-  {
-    id: 2,
-    title: "Straight Kurti — Pastel Charm",
-    price: "₹999",
-    originalPrice: "₹1,599",
-    category: "formal",
-    desc: "Minimalist straight-cut kurti in pastel shades. Office-ready and effortlessly stylish for modern women.",
-    tags: ["Straight Cut", "Pastel", "Office Wear", "Modern"],
-    image: "assets/kurti2.jpg",
-    designer: "Sunny Bloom Studio",
-    designerHandle: "@lakshmiboutique",
-    designerAvatar: "https://randomuser.me/api/portraits/women/9.jpg",
-    saves: 3102,
-    views: 18700,
-    height: 380,
-    inStock: true,
-    rating: 4.6,
-    reviews: 198,
-  },
-  {
-    id: 3,
-    title: "Embroidered Kurti — Heritage Craft",
-    price: "₹1,849",
-    originalPrice: "₹3,200",
-    category: "evening",
-    desc: "Richly embroidered kurti inspired by traditional Indian craftsmanship. Handcrafted detailing on premium fabric.",
-    tags: ["Embroidered", "Traditional", "Handcraft", "Premium"],
-    image: "assets/kurti3.jpg",
-    designer: "Kavya Ethnic Studio",
-    designerHandle: "@kavyaethnic",
-    designerAvatar: "https://randomuser.me/api/portraits/women/11.jpg",
-    saves: 5670,
-    views: 38200,
-    height: 440,
-    inStock: true,
-    rating: 4.9,
-    reviews: 421,
-  },
-  {
-    id: 4,
-    title: "A-Line Kurti — Summer Fresh",
-    price: "₹849",
-    originalPrice: "₹1,299",
-    category: "summer",
-    desc: "Breezy A-line kurti in vibrant summer colours. Light, comfortable, and perfect for hot days.",
-    tags: ["A-Line", "Summer", "Vibrant", "Lightweight"],
-    image: "assets/kurti4.jpg",
-    designer: "Priya Collections",
-    designerHandle: "@priyacollections",
-    designerAvatar: "https://randomuser.me/api/portraits/women/5.jpg",
-    saves: 2980,
-    views: 16400,
-    height: 360,
-    inStock: true,
-    rating: 4.5,
-    reviews: 144,
-  },
-  {
-    id: 5,
-    title: "Kurti with Palazzo — Festival Set",
-    price: "₹1,649",
-    originalPrice: "₹2,800",
-    category: "party",
-    desc: "Stunning festival set with printed kurti and matching palazzo pants. Complete the look in style.",
-    tags: ["Set", "Palazzo", "Festival", "Printed"],
-    image: "assets/kurti5.jpg",
-    designer: "Shree Fashion",
-    designerHandle: "@shreefashion",
-    designerAvatar: "https://randomuser.me/api/portraits/women/15.jpg",
-    saves: 6890,
-    views: 44000,
-    height: 400,
-    inStock: true,
-    rating: 4.7,
-    reviews: 389,
-  },
-  {
-    id: 6,
-    title: "Long Kurti — Boho Ethnic",
-    price: "₹1,199",
-    originalPrice: "₹2,000",
-    category: "bohemian",
-    desc: "Floor-length boho kurti with mirror work and tassel detailing. Free-spirited, elegant, and uniquely you.",
-    tags: ["Long", "Mirror Work", "Tassel", "Ethnic Boho"],
-    image: "assets/kurti6.jpg",
-    designer: "Desert Muse India",
-    designerHandle: "@desertmuseindia",
-    designerAvatar: "https://randomuser.me/api/portraits/women/23.jpg",
-    saves: 4230,
-    views: 27800,
-    height: 450,
-    inStock: true,
-    rating: 4.8,
-    reviews: 267,
-  },
-  {
-    id: 7,
-    title: "Ivory Dream Bridal Gown",
-    price: "₹12,499",
-    originalPrice: "₹18,000",
-    category: "bridal",
-    desc: "An ethereal bridal gown with delicate lace appliqué and a sweeping cathedral train. Your fairytale begins here.",
-    tags: ["Ivory", "Lace", "Cathedral Train", "Bridal"],
-    image: "assets/hero_gown.png",
-    designer: "Vera's Atelier",
-    designerHandle: "@verasatelier",
-    designerAvatar: "https://randomuser.me/api/portraits/women/20.jpg",
-    saves: 9820,
-    views: 72000,
-    height: 460,
-    inStock: true,
-    rating: 5.0,
-    reviews: 512,
-  },
-  {
-    id: 8,
-    title: "Floral Maxi Dress",
-    price: "₹2,199",
-    originalPrice: "₹3,500",
-    category: "summer",
-    desc: "Light, breezy floral maxi dress perfect for garden parties, brunches, and weekend getaways.",
-    tags: ["Floral", "Maxi", "Summer", "Cotton"],
-    image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&q=80",
-    designer: "Sunny Bloom Studio",
-    designerHandle: "@sunnybloom",
-    designerAvatar: "https://randomuser.me/api/portraits/women/31.jpg",
-    saves: 3102,
-    views: 18700,
-    height: 340,
-    inStock: true,
-    rating: 4.4,
-    reviews: 178,
-  },
-  {
-    id: 9,
-    title: "Midnight Velvet Slip Dress",
-    price: "₹3,499",
-    originalPrice: "₹5,200",
-    category: "cocktail",
-    desc: "Luxuriously smooth velvet slip dress in deep midnight blue. Simple, stunning, and utterly sophisticated.",
-    tags: ["Velvet", "Slip Dress", "Navy", "Cocktail"],
-    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80",
-    designer: "Studio Nuit",
-    designerHandle: "@studionuit",
-    designerAvatar: "https://randomuser.me/api/portraits/women/27.jpg",
-    saves: 3780,
-    views: 22100,
-    height: 350,
-    inStock: true,
-    rating: 4.7,
-    reviews: 203,
-  },
-  {
-    id: 10,
-    title: "Rosé Balloon Sleeve Dress",
-    price: "₹2,499",
-    originalPrice: "₹3,800",
-    category: "casual",
-    desc: "Charming balloon sleeves in blush rosé. The perfect date-night dress that works just as well for daytime outings.",
-    tags: ["Blush", "Balloon Sleeve", "Date Night", "Cute"],
-    image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80",
-    designer: "Petal & Stitch",
-    designerHandle: "@petalstitch",
-    designerAvatar: "https://randomuser.me/api/portraits/women/34.jpg",
-    saves: 4210,
-    views: 27000,
-    height: 320,
-    inStock: false,
-    rating: 4.6,
-    reviews: 156,
-  },
-  {
-    id: 11,
-    title: "Sage Wrap Midi Dress",
-    price: "₹1,999",
-    originalPrice: "₹2,999",
-    category: "casual",
-    desc: "A universally flattering wrap silhouette in sage green. Adjustable fit, timeless style.",
-    tags: ["Sage", "Wrap", "Midi", "Versatile"],
-    image: "https://images.unsplash.com/photo-1515347619152-478ebaf15a77?w=600&q=80",
-    designer: "Green Thread Co.",
-    designerHandle: "@greenthread",
-    designerAvatar: "https://randomuser.me/api/portraits/women/38.jpg",
-    saves: 1980,
-    views: 11200,
-    height: 400,
-    inStock: true,
-    rating: 4.3,
-    reviews: 91,
-  },
-  {
-    id: 12,
-    title: "Emerald Velvet Party Dress",
-    price: "₹3,299",
-    originalPrice: "₹4,800",
-    category: "party",
-    desc: "Sumptuous emerald velvet mini with puffed sleeves. The ultimate festive season show-stopper.",
-    tags: ["Emerald", "Velvet", "Puff Sleeve", "Festive"],
-    image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600&q=80",
-    designer: "Glam by Rosa",
-    designerHandle: "@glamrosa",
-    designerAvatar: "https://randomuser.me/api/portraits/women/15.jpg",
-    saves: 5120,
-    views: 33000,
-    height: 340,
-    inStock: true,
-    rating: 4.8,
-    reviews: 344,
-  },
-  {
-    id: 13,
-    title: "1950s Tea Party Dress",
-    price: "₹3,799",
-    originalPrice: "₹5,500",
-    category: "vintage",
-    desc: "Swing into the past with this polka-dot 1950s-inspired tea-length dress. Full skirt, fitted bodice, pure nostalgia.",
-    tags: ["Vintage", "Polka Dot", "Tea Length", "1950s"],
-    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80",
-    designer: "Retro Revive",
-    designerHandle: "@retrorevive",
-    designerAvatar: "https://randomuser.me/api/portraits/women/44.jpg",
-    saves: 5630,
-    views: 34500,
-    height: 360,
-    inStock: true,
-    rating: 4.5,
-    reviews: 189,
-  },
-  {
-    id: 14,
-    title: "Dusty Rose Boho Maxi",
-    price: "₹2,799",
-    originalPrice: "₹4,200",
-    category: "bohemian",
-    desc: "Romantic dusty rose maxi with flowy tiers and crochet detailing. Made for golden-hour moments.",
-    tags: ["Dusty Rose", "Tiered", "Crochet", "Romantic"],
-    image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80",
-    designer: "Desert Muse India",
-    designerHandle: "@desertmuseindia",
-    designerAvatar: "https://randomuser.me/api/portraits/women/23.jpg",
-    saves: 4030,
-    views: 25800,
-    height: 410,
-    inStock: true,
-    rating: 4.6,
-    reviews: 222,
-  },
-  {
-    id: 15,
-    title: "Corporate Emerald Sheath",
-    price: "₹2,999",
-    originalPrice: "₹4,500",
-    category: "formal",
-    desc: "Polished emerald green sheath dress with clean lines. Effortlessly professional for important meetings.",
-    tags: ["Emerald", "Sheath", "Office", "Professional"],
-    image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&q=80",
-    designer: "House of Laurent",
-    designerHandle: "@houseoflaurent",
-    designerAvatar: "https://randomuser.me/api/portraits/women/11.jpg",
-    saves: 1650,
-    views: 9800,
-    height: 370,
-    inStock: true,
-    rating: 4.4,
-    reviews: 112,
-  },
-  {
-    id: 16,
-    title: "Noir Asymmetric Cocktail",
-    price: "₹4,299",
-    originalPrice: "₹6,000",
-    category: "cocktail",
-    desc: "Sharp asymmetric hemline and one-shoulder strap create a modern art-inspired cocktail silhouette.",
-    tags: ["Black", "Asymmetric", "One Shoulder", "Modern"],
-    image: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&q=80",
-    designer: "Lakshmi Boutique",
-    designerHandle: "@studionuit",
-    designerAvatar: "https://randomuser.me/api/portraits/women/27.jpg",
-    saves: 2940,
-    views: 17800,
-    height: 350,
-    inStock: true,
-    rating: 4.7,
-    reviews: 176,
-  },
-  {
-    id: 17,
-    title: "Indo-Western Dhoti Kurti Set",
-    price: "₹2,599",
-    originalPrice: "₹3,999",
-    category: "party",
-    desc: "A chic fusion of traditional silhouette and modern cuts. Features a draped dhoti bottom with an embroidered peplum kurti.",
-    tags: ["Indo-Western", "Dhoti", "Peplum", "Fusion"],
-    image: "https://images.unsplash.com/photo-1622519356614-2ccfbaf4bd60?w=600&q=80",
-    designer: "Fusion Threads",
-    designerHandle: "@fusionthreads",
-    designerAvatar: "https://randomuser.me/api/portraits/women/41.jpg",
-    saves: 3410,
-    views: 15200,
-    height: 380,
-    inStock: true,
-    rating: 4.8,
-    reviews: 215,
-  },
-  {
-    id: 18,
-    title: "Asymmetric Cape Kurti",
-    price: "₹3,199",
-    originalPrice: "₹4,500",
-    category: "evening",
-    desc: "Elevate your evening look with this Indo-Western cape style kurti. Flowy georgette with minimal zari work on the borders.",
-    tags: ["Cape", "Indo-Western", "Georgette", "Evening"],
-    image: "https://images.unsplash.com/photo-1495385794356-15371f348c31?w=600&q=80",
-    designer: "Nyra Designs",
-    designerHandle: "@nyradesigns",
-    designerAvatar: "https://randomuser.me/api/portraits/women/52.jpg",
-    saves: 4120,
-    views: 22000,
-    height: 350,
-    inStock: true,
-    rating: 4.6,
-    reviews: 189,
-  },
-  {
-    id: 19,
-    title: "Jacket Style Slit Kurti",
-    price: "₹2,899",
-    originalPrice: "₹4,200",
-    category: "casual",
-    desc: "A contemporary jacket-style long kurti with a high front slit. Pair it with denim or leggings for a smart Indo-Western look.",
-    tags: ["Jacket Kurti", "Slit", "Contemporary", "Fusion"],
-    image: "https://images.unsplash.com/photo-1512411984620-3331b6540b71?w=600&q=80",
-    designer: "Urban Ethnic",
-    designerHandle: "@urbanethnic",
-    designerAvatar: "https://randomuser.me/api/portraits/women/63.jpg",
-    saves: 2890,
-    views: 12400,
-    height: 400,
-    inStock: true,
-    rating: 4.5,
-    reviews: 134,
-  },
-  {
-    id: 20,
-    title: "Kaftan Kurti with Tassels",
-    price: "₹1,899",
-    originalPrice: "₹2,799",
-    category: "summer",
-    desc: "Breezy and stylish Indo-Western Kaftan kurti with bohemian tassel details. Perfect for resort wear or festive brunches.",
-    tags: ["Kaftan", "Boho", "Indo-Western", "Tassels"],
-    image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600&q=80",
-    designer: "Boho Chic India",
-    designerHandle: "@bohochicindia",
-    designerAvatar: "https://randomuser.me/api/portraits/women/12.jpg",
-    saves: 3750,
-    views: 19800,
-    height: 360,
-    inStock: true,
-    rating: 4.7,
-    reviews: 201,
-  },
-  {
-    id: 21,
-    title: "Royal Red Bridal Lehenga",
-    price: "₹45,999",
-    originalPrice: "₹65,000",
-    category: "bridal",
-    desc: "A breathtaking bridal lehenga in rich crimson red, heavily embroidered with zardozi and antique gold threadwork. Features a double dupatta for that perfect royal entrance.",
-    tags: ["Bridal", "Lehenga", "Red", "Zardozi"],
-    image: "https://images.unsplash.com/photo-1595349658394-1b058a58ec71?w=600&q=80",
-    designer: "Sabyasachi Heritage",
-    designerHandle: "@sabyasachiheritage",
-    designerAvatar: "https://randomuser.me/api/portraits/women/65.jpg",
-    saves: 12400,
-    views: 89000,
-    height: 480,
-    inStock: true,
-    rating: 5.0,
-    reviews: 421,
-  },
-  {
-    id: 22,
-    title: "Kanjivaram Silk Saree",
-    price: "₹18,499",
-    originalPrice: "₹24,000",
-    category: "formal",
-    desc: "Authentic handwoven Kanjivaram silk saree in deep magenta with an intricate gold zari border. A timeless heirloom piece for weddings and grand festivals.",
-    tags: ["Saree", "Silk", "Kanjivaram", "Traditional"],
-    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80",
-    designer: "Nalli Silks",
-    designerHandle: "@nallisilks",
-    designerAvatar: "https://randomuser.me/api/portraits/women/48.jpg",
-    saves: 8300,
-    views: 45000,
-    height: 400,
-    inStock: true,
-    rating: 4.9,
-    reviews: 632,
-  },
-  {
-    id: 23,
-    title: "Sequin Mermaid Party Gown",
-    price: "₹8,999",
-    originalPrice: "₹14,500",
-    category: "party",
-    desc: "Make the whole room shimmer. A figure-hugging mermaid silhouette gown entirely covered in rose-gold sequins with a dramatic sweeping train.",
-    tags: ["Gown", "Sequin", "Rose Gold", "Party"],
-    image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600&q=80",
-    designer: "Luxe Couture",
-    designerHandle: "@luxecouture",
-    designerAvatar: "https://randomuser.me/api/portraits/women/22.jpg",
-    saves: 5600,
-    views: 31000,
-    height: 450,
-    inStock: true,
-    rating: 4.8,
-    reviews: 289,
-  },
-  {
-    id: 24,
-    title: "Linen Everyday Tunic Top",
-    price: "₹999",
-    originalPrice: "₹1,499",
-    category: "casual",
-    desc: "Effortlessly breezy linen tunic with a mandarin collar and roll-up sleeves. The perfect staple for hot summer days and casual errands.",
-    tags: ["Tunic", "Linen", "Casual", "Everyday"],
-    image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600&q=80",
-    designer: "Cotton Fab",
-    designerHandle: "@cottonfab",
-    designerAvatar: "https://randomuser.me/api/portraits/women/14.jpg",
-    saves: 2100,
-    views: 15400,
-    height: 320,
-    inStock: true,
-    rating: 4.5,
-    reviews: 87,
-  },
-  {
-    id: 25,
-    title: "Printed Silk Co-ord Set",
-    price: "₹3,499",
-    originalPrice: "₹5,200",
-    category: "party",
-    desc: "A bold geometric print co-ord set featuring wide-leg trousers and a matching oversized silk blouse. Ultimate comfort meets high fashion.",
-    tags: ["Co-ord", "Silk", "Printed", "Modern"],
-    image: "https://images.unsplash.com/photo-1502716115624-b56ef31409bb?w=600&q=80",
-    designer: "Studio Urban",
-    designerHandle: "@studiourban",
-    designerAvatar: "https://randomuser.me/api/portraits/women/35.jpg",
-    saves: 4900,
-    views: 28000,
-    height: 380,
-    inStock: true,
-    rating: 4.7,
-    reviews: 145,
-  }
-];
+let DRESSES = [];
 
 // ============================================================
 // HELPERS
 // ============================================================
-function saveState() {
+function sanitizeTitle(str) {
+  if (!str) return '';
+  return str.replace(/[\u001d\ufffd]+/g, '—')
+    .replace(/\s*—+\s*/g, ' — ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function saveState() {
   localStorage.setItem('dp_cart', JSON.stringify(cart));
   localStorage.setItem('dp_wishlist', JSON.stringify([...wishlist]));
   localStorage.setItem('dp_followed', JSON.stringify([...followedDesigners]));
+
+  const user = await getCurrentUser();
+  if (!user) return;
+
+  // Sync wishlist
+  try {
+    await sbClient.from('wishlist_items').delete().eq('user_id', user.id);
+    if (wishlist.size > 0) {
+      const wlInserts = Array.from(wishlist).map(id => ({ user_id: user.id, product_id: id }));
+      await sbClient.from('wishlist_items').insert(wlInserts);
+    }
+
+    // Sync cart
+    await sbClient.from('cart_items').delete().eq('user_id', user.id);
+    if (cart.length > 0) {
+      const cartInserts = cart.map(item => ({ user_id: user.id, product_id: item.id, quantity: item.qty || 1 }));
+      await sbClient.from('cart_items').insert(cartInserts);
+    }
+  } catch (err) {
+    console.error("Error saving state to DB:", err);
+  }
+}
+
+async function loadStateFromDB() {
+  const user = await getCurrentUser();
+  if (!user) return;
+
+  try {
+    const { data: wlData } = await sbClient.from('wishlist_items').select('product_id').eq('user_id', user.id);
+    if (wlData && wlData.length > 0) {
+      wishlist = new Set(wlData.map(w => w.product_id));
+      localStorage.setItem('dp_wishlist', JSON.stringify([...wishlist]));
+    }
+
+    const { data: cartData } = await sbClient.from('cart_items').select('product_id, quantity').eq('user_id', user.id);
+    if (cartData && cartData.length > 0) {
+      cart = cartData.map(c => {
+        const d = DRESSES.find(dr => dr.id === c.product_id);
+        return d ? { id: d.id, title: d.title, price: d.price, image: d.image, qty: c.quantity } : null;
+      }).filter(x => x !== null);
+      localStorage.setItem('dp_cart', JSON.stringify(cart));
+    }
+
+    updateCartBadge();
+    updateWishlistBadge();
+  } catch (err) {
+    console.error("Error loading state from DB:", err);
+  }
 }
 
 function formatCount(n) {
@@ -550,6 +130,7 @@ function updateWishlistBadge() {
 // ============================================================
 function showToast(msg, type = 'default') {
   const t = document.getElementById('toast');
+  if (!t) return;
   t.textContent = msg;
   t.className = `toast show toast-${type}`;
   setTimeout(() => t.classList.remove('show'), 2800);
@@ -563,7 +144,7 @@ function addToCart(dress, btnEl) {
     showToast(`Already in cart! Go to checkout →`, 'info');
     return;
   }
-  cart.push({ id: dress.id, title: dress.title, price: dress.price, image: dress.image });
+  cart.push({ id: dress.id, title: dress.title, price: dress.price, image: dress.image, qty: 1 });
   saveState();
   updateCartBadge();
 
@@ -640,7 +221,7 @@ function createCard(dress, index) {
         alt="${dress.title}"
         loading="lazy"
         style="height:${dress.height}px;"
-        onerror="this.src='assets/kurti' + (( ${dress.id} % 6 ) + 1) + '.jpg'"
+        onerror="this.onerror=null; this.src='assets/kurti' + (Math.floor(Math.random() * 6) + 1) + '.jpg'"
       />
       ${discountPct > 0 ? `<span class="discount-badge">${discountPct}% OFF</span>` : ''}
       ${!dress.inStock ? `<span class="out-of-stock-badge">Out of Stock</span>` : ''}
@@ -675,7 +256,7 @@ function createCard(dress, index) {
       </div>
       <div class="pin-footer">
         <div class="pin-designer">
-          <img class="pin-designer-avatar" src="${dress.designerAvatar}" alt="${dress.designer}" loading="lazy" onerror="this.src='https://randomuser.me/api/portraits/women/1.jpg'"/>
+          <img class="pin-designer-avatar" src="${dress.designerAvatar}" alt="${dress.designer}" loading="lazy" onerror="this.onerror=null; this.src='https://randomuser.me/api/portraits/women/1.jpg'"/>
           <span class="pin-designer-name">${dress.designer}</span>
         </div>
         <div class="pin-saves">
@@ -787,12 +368,12 @@ function openModal(dress) {
   // Related
   const relEl = document.getElementById('modalRelated');
   relEl.innerHTML = related.length
-    ? related.map(r => `<img class="modal-related-img" src="${r.image}" alt="${r.title}" title="${r.title}" data-id="${r.id}" loading="lazy" onerror="this.src='assets/kurti1.jpg'"/>`).join('')
+    ? related.map(r => `<img class="modal-related-img" src="${r.image}" alt="${r.title}" title="${r.title}" data-id="${r.id}" loading="lazy" onerror="this.onerror=null; this.src='assets/kurti1.jpg'"/>`).join('')
     : '<p style="color:#999;font-size:.85rem">No related items</p>';
 
   relEl.querySelectorAll('.modal-related-img').forEach(img => {
     img.addEventListener('click', () => {
-      const rel = DRESSES.find(d => d.id === +img.dataset.id);
+      const rel = DRESSES.find(d => String(d.id) === String(img.dataset.id));
       if (rel) openModal(rel);
     });
   });
@@ -981,7 +562,7 @@ function renderCartDrawer() {
   body.innerHTML = cart.map((item, i) => `
     <div class="cart-item">
       <img class="cart-item-img" src="${item.image}" alt="${item.title}"
-        onerror="this.src='assets/kurti1.jpg'"/>
+        onerror="this.onerror=null; this.src='assets/kurti1.jpg'"/>
       <div class="cart-item-info">
         <div class="cart-item-title">${item.title}</div>
         <div class="cart-item-price">${item.price}</div>
@@ -1045,7 +626,7 @@ function closeWishlistDrawer() {
 }
 
 function renderWishlistDrawer() {
-  const body   = document.getElementById('wishlistDrawerBody');
+  const body = document.getElementById('wishlistDrawerBody');
   const footer = document.getElementById('wishlistDrawerFooter');
   const countLabel = document.getElementById('wishlistCountLabel');
 
@@ -1069,17 +650,17 @@ function renderWishlistDrawer() {
     return `
     <div class="cart-item" id="wl-item-${dress.id}">
       <img class="cart-item-img" src="${dress.image}" alt="${dress.title}"
-        onerror="this.src='assets/kurti1.jpg'"/>
+        onerror="this.onerror=null; this.src='assets/kurti1.jpg'"/>
       <div class="cart-item-info">
         <div class="cart-item-title">${dress.title}</div>
         <div class="cart-item-price">${dress.price}</div>
         <button
-          onclick="moveWishlistToCart(${dress.id})"
+          onclick="moveWishlistToCart('${dress.id}')"
           style="margin-top:6px;border:none;background:${inCart ? '#16A34A' : 'var(--primary)'};color:white;font-family:var(--font);font-size:.75rem;font-weight:700;padding:6px 14px;border-radius:99px;cursor:pointer;transition:all .2s">
           ${inCart ? '✓ In Cart' : '🛒 Add to Cart'}
         </button>
       </div>
-      <button class="cart-item-remove" onclick="removeFromWishlist(${dress.id})" title="Remove from wishlist">✕</button>
+      <button class="cart-item-remove" onclick="removeFromWishlist('${dress.id}')" title="Remove from wishlist">✕</button>
     </div>`;
   }).join('');
 
@@ -1087,7 +668,7 @@ function renderWishlistDrawer() {
 }
 
 function moveWishlistToCart(id) {
-  const dress = DRESSES.find(d => d.id === id);
+  const dress = DRESSES.find(d => String(d.id) === String(id));
   if (!dress || isInCart(id)) return;
   cart.push({ id: dress.id, title: dress.title, price: dress.price, image: dress.image, qty: 1 });
   saveState();
@@ -1097,7 +678,7 @@ function moveWishlistToCart(id) {
 }
 
 function removeFromWishlist(id) {
-  const dress = DRESSES.find(d => d.id === id);
+  const dress = DRESSES.find(d => String(d.id) === String(id));
   wishlist.delete(id);
   saveState();
   updateWishlistBadge();
@@ -1153,41 +734,123 @@ function initDarkMode() {
 }
 
 // ============================================================
-// MISC NAV BUTTONS
+// MISC NAV BUTTONS & AUTH
 // ============================================================
 function initNavButtons() {
-  document.getElementById('notifBtn').addEventListener('click', () => {
-    showToast('You have 3 new notifications 🔔');
-  });
-  document.getElementById('logoBtn').addEventListener('click', e => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    currentFilter = 'all';
-    currentSearch = '';
-    document.getElementById('searchInput').value = '';
-    document.getElementById('searchClear').classList.remove('visible');
-    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-    document.querySelector('.chip[data-cat="all"]').classList.add('active');
-    renderGrid(getFilteredDresses());
-  });
+  const notifBtn = document.getElementById('notifBtn');
+  if (notifBtn) {
+    notifBtn.addEventListener('click', () => {
+      showToast('You have 3 new notifications 🔔');
+    });
+  }
+  const logoBtn = document.getElementById('logoBtn');
+  if (logoBtn) {
+    logoBtn.addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      currentFilter = 'all';
+      currentSearch = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClear').classList.remove('visible');
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      document.querySelector('.chip[data-cat="all"]').classList.add('active');
+      renderGrid(getFilteredDresses());
+    });
+  }
+}
+
+async function initAuthUI() {
+  const avatarBtn = document.getElementById('avatarBtn');
+  if (!avatarBtn) return;
+  const user = await getCurrentUser();
+  if (user) {
+    const initial = (user.user_metadata?.first_name?.[0] || user.email?.[0] || 'U').toUpperCase();
+    avatarBtn.innerHTML = `<div class="user-avatar-initial" style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.15);" title="${user.email} (Click to Sign Out)">${initial}</div>`;
+    avatarBtn.href = '#';
+    avatarBtn.onclick = async (e) => {
+      e.preventDefault();
+      if (confirm(`Signed in as ${user.email}.\n\nWould you like to sign out?`)) {
+        await sbClient.auth.signOut();
+        showToast('Signed out successfully');
+        setTimeout(() => window.location.reload(), 800);
+      }
+    };
+  } else {
+    avatarBtn.href = 'login.html';
+    avatarBtn.title = 'Sign In';
+  }
 }
 
 // ============================================================
 // INIT
 // ============================================================
-document.addEventListener('DOMContentLoaded', () => {
-  updateCartBadge();
-  updateWishlistBadge();
-  initDarkMode();
-  initNavScroll();
-  initChips();
-  initSearch();
-  initNavPills();
-  initModal();
-  initNavButtons();
-  initCartDrawer();
-  initWishlistDrawer();
-  renderGrid(getFilteredDresses());
+async function fetchDresses() {
+  const { data, error } = await sbClient
+    .from('products')
+    .select(`
+      id, title, price_in_inr, original_price_in_inr, description, image_url, 
+      in_stock, rating, reviews_count, saves, views,
+      designers ( name, handle, avatar_url ),
+      categories ( slug ),
+      product_tags ( tag_name )
+    `);
+
+  if (error) {
+    console.error("Error fetching dresses:", error);
+    return;
+  }
+
+  DRESSES = data.map(d => ({
+    id: d.id,
+    title: sanitizeTitle(d.title),
+    price: '₹' + d.price_in_inr.toLocaleString('en-IN'),
+    originalPrice: d.original_price_in_inr ? '₹' + d.original_price_in_inr.toLocaleString('en-IN') : null,
+    category: d.categories ? d.categories.slug : 'casual',
+    desc: d.description,
+    tags: (d.product_tags || []).map(t => t.tag_name),
+    image: d.image_url,
+    designer: d.designers ? d.designers.name : 'Unknown',
+    designerHandle: d.designers ? d.designers.handle : '@unknown',
+    designerAvatar: d.designers ? d.designers.avatar_url : '',
+    saves: d.saves,
+    views: d.views,
+    height: Math.floor(Math.random() * (480 - 320 + 1)) + 320, // Keep masonry heights random for UI
+    inStock: d.in_stock,
+    rating: parseFloat(d.rating),
+    reviews: d.reviews_count,
+  }));
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    updateCartBadge();
+    updateWishlistBadge();
+    initDarkMode();
+    initNavScroll();
+    initChips();
+    initSearch();
+    initNavPills();
+    initModal();
+    initNavButtons();
+    initCartDrawer();
+    initWishlistDrawer();
+    initAuthUI();
+
+    await fetchDresses();
+    await loadStateFromDB();
+    renderGrid(getFilteredDresses());
+
+    const loadMoreArea = document.getElementById('loadMoreArea');
+    if (loadMoreArea) {
+      loadMoreArea.style.display = 'none';
+    }
+  } catch (err) {
+    console.error("Initialization error:", err);
+    const loadMoreArea = document.getElementById('loadMoreArea');
+    if (loadMoreArea) {
+      loadMoreArea.innerHTML = '<div style="color:red; text-align:center; padding: 20px;">Error: ' + err.message + '</div>';
+    }
+  }
 });
 
 
